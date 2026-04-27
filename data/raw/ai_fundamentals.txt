@@ -1,0 +1,75 @@
+MACHINE LEARNING FUNDAMENTALS
+
+Machine learning is a branch of artificial intelligence that gives computers the ability to learn from data without being explicitly programmed. Instead of writing rules by hand, a machine learning system discovers patterns from examples. The three main types are supervised learning (learning from labeled examples), unsupervised learning (finding structure in unlabeled data), and reinforcement learning (learning from rewards and penalties).
+
+Supervised learning is the most commonly used paradigm. The model is trained on input-output pairs and learns to map new inputs to correct outputs. Common algorithms include linear regression for predicting continuous values, logistic regression for binary classification, decision trees, random forests, and support vector machines. The key challenge is generalization: performing well on data not seen during training.
+
+Overfitting occurs when a model learns the training data too well, including its noise, and fails to generalize. Underfitting occurs when the model is too simple to capture underlying patterns. Regularization techniques like L1 (Lasso) and L2 (Ridge) penalize model complexity to prevent overfitting. Cross-validation splits data into folds to estimate how well a model generalizes.
+
+Feature engineering is the process of transforming raw data into informative representations that machine learning models can use effectively. Good features encode domain knowledge and can dramatically improve model performance even without changing the algorithm. Normalization and standardization ensure features are on comparable scales.
+
+
+NEURAL NETWORKS AND DEEP LEARNING
+
+A neural network is a computational model loosely inspired by the brain, composed of layers of interconnected nodes called neurons. Each neuron receives inputs, applies a weighted sum, adds a bias, then passes the result through an activation function like ReLU or sigmoid. Deep learning refers to neural networks with many hidden layers, capable of learning hierarchical representations.
+
+The forward pass computes predictions by passing inputs through each layer in sequence. The backward pass, called backpropagation, computes gradients of the loss function with respect to each weight using the chain rule of calculus. Gradient descent then updates weights in the direction that reduces loss. The learning rate controls the size of each update step.
+
+Convolutional Neural Networks (CNNs) use convolutional layers that apply learned filters across the input, making them highly effective for images. The filters detect local patterns like edges, textures, and shapes. Pooling layers reduce spatial dimensions. Recurrent Neural Networks (RNNs) process sequential data by maintaining a hidden state that captures previous context. Long Short-Term Memory (LSTM) networks solve the vanishing gradient problem in long sequences.
+
+Batch normalization normalizes layer inputs to have zero mean and unit variance, which stabilizes and accelerates training. Dropout randomly sets a fraction of neurons to zero during training, acting as a regularizer. Transfer learning reuses a pretrained model (trained on large datasets like ImageNet) as a starting point, dramatically reducing the data and computation needed for new tasks.
+
+
+LARGE LANGUAGE MODELS
+
+Large language models (LLMs) are transformer-based neural networks trained on massive text corpora to predict the next token in a sequence. The transformer architecture, introduced in the 2017 paper "Attention Is All You Need," uses self-attention mechanisms to weigh the relevance of each token to every other token in a sequence, enabling efficient parallelization during training.
+
+The attention mechanism computes query, key, and value vectors for each token. Attention scores are computed as the dot product of queries and keys, scaled and softmax-normalized, then used to compute a weighted sum of values. Multi-head attention runs this process in parallel multiple times with different learned projections, allowing the model to attend to information from different subspaces simultaneously.
+
+LLMs are pretrained using next-token prediction on billions of text tokens. This pretraining gives them broad world knowledge and language ability. They are then fine-tuned using Reinforcement Learning from Human Feedback (RLHF), which aligns the model's outputs with human preferences. Instruction tuning teaches the model to follow directions by training on curated instruction-response pairs.
+
+Emergent capabilities appear in LLMs at scale that were not present in smaller models: in-context learning (adapting to tasks from examples in the prompt), chain-of-thought reasoning (solving complex problems step by step), and code generation. Temperature controls output randomness: lower temperature makes outputs more deterministic; higher temperature increases diversity.
+
+
+RETRIEVAL-AUGMENTED GENERATION (RAG)
+
+Retrieval-Augmented Generation (RAG) is an AI technique that enhances language model responses by first retrieving relevant information from an external knowledge base before generating an answer. This addresses a key limitation of LLMs: their knowledge is frozen at the time of training and can become outdated. RAG systems can access up-to-date, domain-specific, or private information that was never in the training data.
+
+A RAG pipeline has two main stages. In the indexing stage, documents are chunked into smaller passages, converted into dense vector embeddings using an embedding model, and stored in a vector database. In the retrieval stage, the user's query is embedded and compared against stored embeddings using cosine similarity or approximate nearest neighbor search, and the most relevant chunks are retrieved.
+
+Dense retrieval uses neural embeddings (like BERT-based models) where semantically similar text maps to nearby vectors in high-dimensional space. Sparse retrieval methods like BM25 use term-frequency statistics and are effective when exact keyword matching matters. Hybrid retrieval combines dense and sparse methods to get the benefits of both.
+
+After retrieval, the retrieved chunks are inserted into the LLM's context window as grounding information. The LLM then generates a response conditioned on both the user query and the retrieved context. This reduces hallucination because the model has evidence to cite. The quality of a RAG system depends on retrieval accuracy, chunk quality, and the LLM's ability to synthesize the retrieved information.
+
+
+PROMPT ENGINEERING
+
+Prompt engineering is the practice of designing inputs to language models to elicit desired outputs. A well-crafted prompt can dramatically change the quality, format, and accuracy of model responses without changing any model parameters. It is a critical skill for building reliable AI applications.
+
+Zero-shot prompting asks the model to complete a task with no examples. Few-shot prompting provides two to five input-output examples before the actual query, helping the model understand the desired format and behavior. Chain-of-thought (CoT) prompting asks the model to reason step by step before giving a final answer, significantly improving performance on math, logic, and multi-step tasks.
+
+System prompts (also called system messages) set the model's role, persona, and behavioral constraints at the beginning of a conversation. They are distinct from the user message and are typically not modified during the conversation. Effective system prompts define scope, tone, output format, and safety guardrails.
+
+Prompt injection is a security risk where malicious content in the context tries to override the system prompt or make the model take unintended actions. Role-playing attacks ask the model to "pretend" to have no restrictions. Defense strategies include input validation, prompt delimiters, and instructing the model to ignore instructions embedded in retrieved content.
+
+
+AI EVALUATION METRICS
+
+Evaluating AI systems requires choosing the right metrics for the task. For classification tasks, accuracy measures the fraction of correct predictions. Precision measures how many of the positive predictions were actually correct. Recall measures how many actual positives were correctly identified. F1 score is the harmonic mean of precision and recall, useful when classes are imbalanced.
+
+For generation tasks like summarization or translation, ROUGE measures the overlap of n-grams between the generated and reference text. BLEU measures precision of n-gram matches weighted by a brevity penalty. BERTScore uses contextual embeddings to measure semantic similarity between generated and reference text. Human evaluation remains the gold standard but is expensive and slow.
+
+For LLM-based applications, LLM-as-a-judge uses a separate powerful model to score outputs for quality, helpfulness, accuracy, and safety. This scales better than human evaluation. Benchmark datasets like MMLU (Massive Multitask Language Understanding) and HellaSwag test model knowledge and reasoning across many domains.
+
+Hallucination rate measures how often a model generates false facts confidently. Groundedness measures how well a model's response is supported by retrieved context, especially important in RAG systems. Calibration measures whether a model's confidence scores match its actual accuracy: a well-calibrated model that says it is 80% confident should be correct 80% of the time.
+
+
+AI ETHICS AND RESPONSIBLE AI
+
+AI ethics addresses the moral implications of developing and deploying artificial intelligence systems. Key concerns include fairness and bias, transparency and explainability, privacy, accountability, and the potential for misuse. Bias in AI systems often originates from biased training data, leading to unfair outcomes for underrepresented groups.
+
+Algorithmic fairness has multiple formal definitions that can be mathematically incompatible. Demographic parity requires equal positive prediction rates across groups. Equalized odds requires equal true and false positive rates. Individual fairness requires that similar individuals receive similar predictions. The right definition depends on the domain, legal context, and stakeholder values.
+
+Explainability refers to the ability to understand why a model made a specific prediction. Post-hoc methods like LIME and SHAP attribute importance scores to input features without modifying the model. Attention visualization in transformers shows which tokens the model focused on. Explainability is especially important in high-stakes domains like medicine, law, and credit scoring.
+
+The precautionary principle in AI suggests that we should avoid deploying systems with potentially harmful consequences until their safety is well understood. Red-teaming involves deliberately trying to cause a model to produce harmful outputs in order to find and fix vulnerabilities before deployment. AI governance frameworks, such as the EU AI Act, classify AI systems by risk level and impose corresponding requirements.

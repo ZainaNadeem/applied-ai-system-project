@@ -1,0 +1,28 @@
+flowchart TD
+    User([User]) -->|query or command| CLI[CLI\nmain.py]
+    CLI -->|user message| Agent[Study Agent\nagent/study_agent.py]
+
+    Agent <-->|messages + tool definitions| Claude[Claude API\nclaude-sonnet-4-6]
+
+    Agent -->|tool: search_notes| VS[Vector Store\ncosine similarity]
+    VS --> DL[Document Loader\ndocument_loader.py]
+    DL --> Data[(data/raw/\n*.txt notes)]
+    VS -->|top-k chunks| Agent
+
+    Agent -->|tool: get_quiz_format| QF[Quiz Format\ntemplate string]
+    Agent -->|tool: get_summary_format| SF[Summary Format\ntemplate string]
+    QF --> Agent
+    SF --> Agent
+
+    Agent -->|answer + context| Scorer[Confidence Scorer\nevaluator/confidence_scorer.py]
+    Scorer <-->|scoring request| Claude
+
+    Scorer -->|scored response| Logger[Logger\nutils/logger.py]
+    Logger --> LogFile[(logs/\nsession_*.jsonl)]
+    Logger -->|answer + confidence| User
+
+    style User fill:#4A90D9,color:#fff
+    style Claude fill:#9B59B6,color:#fff
+    style Data fill:#E67E22,color:#fff
+    style LogFile fill:#E67E22,color:#fff
+    style Agent fill:#27AE60,color:#fff
